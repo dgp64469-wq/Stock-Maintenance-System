@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stock Maintenance System - Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--accent:#0ea5e9;--grad:linear-gradient(135deg,#1d4ed8,#2563eb 60%,#0ea5e9);--bg:#f3f4fb;--card:#fff;--text:#1e2235;--muted:#6b7190;--border:#e6e8f2;--head:#f3f4fb;--low:#10b981;--med:#f59e0b;--high:#ef4444;--shadow:0 6px 24px rgba(60,64,120,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a30;--text:#e8eaf6;--muted:#9296b8;--border:#262a48;--head:#1d2140;--shadow:0 6px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#171a30;--text:#e8eaf6;--muted:#9296b8;--border:#262a48;--head:#1d2140;--shadow:0 6px 24px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+h1,h2,.brand,.num{font-family:Poppins,Inter,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:240px;background:linear-gradient(180deg,#0f1b3d,#0a1228);color:#fff;padding:20px 14px;flex-shrink:0}
+.sidebar .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.05rem;padding:4px 8px 20px}
+.sidebar .brand:before{content:"";width:34px;height:34px;border-radius:10px;background:var(--grad);box-shadow:0 4px 14px rgba(37,99,235,.5)}
+.sidebar a{display:block;color:#b9bfe6;padding:10px 14px;margin:2px 0;border-radius:10px;font-size:.92rem;cursor:pointer;transition:.2s}
+.sidebar a:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(3px)}
+.sidebar a.active{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.4)}
+.group{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#6f76ad;padding:16px 14px 4px}
+.content{flex:1;min-width:0}
+.topbar{background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 28px;display:flex;justify-content:flex-end;align-items:center;gap:14px;font-size:.9rem;color:var(--muted);position:sticky;top:0;z-index:5}
+#who{padding:5px 12px;border-radius:20px;background:var(--head);font-weight:500;color:var(--text)}
+.topbar a{color:var(--primary);cursor:pointer;font-weight:600}
+.container{max-width:1120px;margin:16px auto 28px;padding:0 20px;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:1.55rem;margin:0 0 18px}h2{font-size:1.05rem;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:22px;box-shadow:var(--shadow)}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:30px 32px;margin-bottom:22px;color:#fff;background:linear-gradient(120deg,#0b1b4a,#1e40af 55%,#0369a1);box-shadow:0 14px 34px rgba(37,99,235,.35)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero:before{width:260px;height:260px;right:-60px;top:-100px}.hero:after{width:150px;height:150px;right:140px;bottom:-80px}
+.hero h1{margin:0 0 6px;font-size:1.7rem;position:relative;letter-spacing:-.01em}.pill:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:8px}.pill.warn:before{background:#fbbf24}.feat svg{flex:none;color:#7dd3fc}.stat:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g,var(--grad))}.ic svg{display:block}.hero p{margin:0;opacity:.9;position:relative}
+.hero .pill{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);font-size:.85rem;position:relative}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);transition:.25s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(37,99,235,.2)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px;color:#fff;background:var(--g,var(--grad))}
+.num{font-size:1.7rem;font-weight:600;line-height:1.2}.lbl{color:var(--muted);font-size:.88rem}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);font-size:.9rem;white-space:nowrap}
+th{background:var(--head);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:hover td{background:color-mix(in srgb,var(--primary) 5%,transparent)}
+.badge{padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:600}
+.badge.OK{background:rgba(16,185,129,.15);color:var(--low)}.badge.Reorder{background:rgba(239,68,68,.15);color:var(--high)}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+label{display:block;font-size:.84rem;font-weight:600;margin-bottom:5px}
+input,select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:.95rem;font-family:inherit;background:var(--card);color:var(--text);transition:.2s}
+input:focus,select:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,.18)}
+.btn{background:var(--grad);color:#fff;border:0;padding:10px 20px;border-radius:10px;font-size:.92rem;font-weight:600;font-family:inherit;cursor:pointer;transition:.2s;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,99,235,.4)}
+.btn.outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary);box-shadow:none}
+.btn.small{padding:4px 12px;font-size:.8rem;background:var(--high);box-shadow:none}
+.btn.link{background:none;color:var(--primary);padding:4px 8px;box-shadow:none}
+.actions{grid-column:1/-1}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.flash{padding:12px 16px;border-radius:12px;margin-bottom:16px;animation:rise .3s}
+.flash.success{background:rgba(16,185,129,.14);color:#0f9a6c}.flash.error{background:rgba(239,68,68,.14);color:var(--high)}
+.lowtxt{color:var(--high);font-weight:600}.empty,.note{color:var(--muted);font-size:.88rem}
+.bars .row{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;margin:12px 0;font-size:.88rem}
+.track{position:relative;height:12px;border-radius:8px;background:var(--head);overflow:hidden}
+.fill{height:100%;border-radius:8px;background:var(--grad);animation:grow .9s ease both}.fill.low{background:linear-gradient(90deg,#f97316,#ef4444)}
+@keyframes grow{from{width:0}}
+.hidden{display:none}
+/* login */
+.login-wrap{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+.login-art{position:relative;overflow:hidden;background:linear-gradient(145deg,#0a1633,#12306f 55%,#0b5d8a);color:#fff;padding:28px 56px;display:flex;flex-direction:column;justify-content:flex-start}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 9s ease-in-out infinite}
+.b1{width:320px;height:320px;background:#2563eb;top:-80px;left:-60px}.b2{width:280px;height:280px;background:#0ea5e9;bottom:-60px;right:-40px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(30px,24px) scale(1.1)}}
+.login-art>*:not(.blob){position:relative}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:26px}
+.login-art h2{font-size:2.3rem;line-height:1.2;margin:0 0 12px}.login-art p{opacity:.85;max-width:420px;margin:0 0 28px}
+.feat{display:flex;gap:12px;align-items:center;padding:12px 16px;margin-bottom:12px;max-width:380px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:.92rem}
+.login-form{display:flex;align-items:flex-start;justify-content:center;padding:56px 32px 32px;background:var(--bg)}
+.login-card{width:100%;max-width:390px;animation:rise .6s ease}
+.login-card h1{font-size:1.9rem;margin-bottom:4px}.login-card .sub{color:var(--muted);margin:0 0 24px}
+.login-card .btn{width:100%;padding:12px;font-size:1rem}
+@media(max-width:860px){.login-wrap{grid-template-columns:1fr;min-height:0}.login-art{padding:18px 22px 22px;min-height:0}.logo{width:42px;height:42px;margin-bottom:12px;border-radius:12px}.login-art h2{font-size:1.4rem;margin:0 0 6px}.login-art p{margin:0;font-size:.9rem}.feat{display:none}.login-form{padding:24px 20px 32px}.hero{padding:20px 22px}.container{margin-top:12px}}
+@media(max-width:760px){.layout{flex-direction:column}.sidebar{width:100%;display:flex;flex-wrap:wrap;padding:8px}.sidebar .brand,.group{display:none}.sidebar a{padding:6px 12px}.bars .row{grid-template-columns:100px 1fr 32px}}
+</style>
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="login-art"><span class="blob b1"></span><span class="blob b2"></span>
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+    <h2>Smarter inventory.<br>Better business.</h2>
+    <p>Track products, suppliers, purchases and sales in one beautiful place.</p>
+    <div class="feat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Live dashboard &amp; instant insights</span></div>
+    <div class="feat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><span>Smart low-stock reorder alerts</span></div>
+    <div class="feat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg><span>Sales, purchase &amp; valuation reports</span></div>
+  </div>
+  <div class="login-form"><div class="login-card"><h1>Sign in</h1><p class="sub">Access your inventory workspace</p>
+    <form id="loginForm"><label for="u">Username</label><input id="u" value="admin" required>
+    <label for="p" style="margin-top:14px">Password</label><input id="p" type="password" value="admin123" required>
+    <p style="margin:20px 0 14px"><button class="btn" type="submit">Log in →</button></p>
+    <div class="note">Preview only. Pick a role to try the UI:
+      <select id="role" style="margin-top:6px"><option>admin</option><option>staff</option></select></div></form>
+  </div></div>
+</div>
+
+<div id="app" class="layout hidden">
+  <aside class="sidebar" id="nav">
+    <span class="brand">StockPro</span>
+    <a data-v="dashboard">Dashboard</a>
+    <div class="group">Inventory</div>
+    <a data-v="products">Products</a><a data-v="suppliers">Suppliers</a><a data-v="stock">Stock</a>
+    <div class="group">Trade</div>
+    <a data-v="purchases">Purchases</a><a data-v="sales">Sales</a>
+    <div class="group">Admin</div>
+    <a data-v="reports">Reports</a><a data-v="users" id="usersLink">Users</a>
+  </aside>
+  <div class="content">
+    <div class="topbar"><span id="who"></span><a id="logout">Log out</a></div>
+    <main class="container"><div id="flash"></div><div id="view"></div></main>
+  </div>
+</div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var money=function(n){return Number(n).toFixed(2)};
+var role="admin",cur="dashboard",repName="sales",nid=100;
+var now=function(){return new Date().toISOString().slice(0,16).replace("T"," ")};
+
+var D={
+ products:[{id:1,sku:"RTR-100",name:"Wi-Fi Router AX",category:"Networking",cost:42,price:69.9,reorder_level:10,stock:34},
+  {id:2,sku:"MOD-200",name:"Fiber Modem",category:"Networking",cost:30,price:54.5,reorder_level:8,stock:5},
+  {id:3,sku:"SIM-300",name:"Data SIM Pack",category:"Mobile",cost:3,price:9.99,reorder_level:50,stock:94},
+  {id:4,sku:"CBL-400",name:"Ethernet Cable 5m",category:"Accessories",cost:2.2,price:6.5,reorder_level:25,stock:18},
+  {id:5,sku:"PWR-500",name:"Power Adapter 12V",category:"Accessories",cost:4.5,price:11.0,reorder_level:15,stock:40}],
+ suppliers:[{id:1,name:"NetGear Wholesale",contact_person:"Suresh Babu",phone:"+91 98400 11122",email:"orders@netgearw.in",address:"Chennai"},
+  {id:2,name:"Telecom Supplies Co.",contact_person:"Anjali Shah",phone:"+91 98111 22334",email:"sales@telecomsupplies.in",address:"Bengaluru"}],
+ purchases:[{d:"2026-10-02 10:15",party:"NetGear Wholesale",product:1,qty:20,unit:42},{d:"2026-10-05 14:40",party:"Telecom Supplies Co.",product:3,qty:100,unit:3}],
+ sales:[{d:"2026-10-06 11:20",party:"Rahul Verma",product:1,qty:2,unit:69.9},{d:"2026-10-07 16:05",party:"Arjun Kumar",product:2,qty:1,unit:54.5},{d:"2026-10-08 09:30",party:"Meena Sundar",product:3,qty:6,unit:9.99}],
+ moves:[{d:"2026-10-08 09:30",product:3,chg:-6,why:"Sale",user:"staff1"},{d:"2026-10-07 16:05",product:2,chg:-1,why:"Sale",user:"staff1"},{d:"2026-10-05 14:40",product:3,chg:100,why:"Purchase",user:"admin"}],
+ users:[{name:"admin",role:"admin",created:"2026-09-01"},{name:"staff1",role:"staff",created:"2026-09-12"}]
+};
+var byId=function(l,id){return D[l].filter(function(x){return x.id==id})[0]};
+var pname=function(id){var p=byId("products",id);return p?p.name:"-"};
+var low=function(){return D.products.filter(function(p){return p.stock<=p.reorder_level})};
+var uname=function(){return $("#who").textContent.split(" ")[0]};
+function move(pid,chg,why){byId("products",pid).stock+=chg;D.moves.unshift({d:now(),product:pid,chg:chg,why:why,user:uname()})}
+
+function table(heads,rows,empty){
+  if(!rows.length)return '<p class="empty">'+(empty||"No records yet.")+'</p>';
+  return '<div class="table-wrap"><table><tr>'+heads.map(function(h){return '<th>'+h+'</th>'}).join("")+'</tr>'+
+   rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>';
+}
+var badge=function(l){return '<span class="badge '+l+'">'+l+'</span>'};
+var field=function(id,label,type,val,extra){return '<div><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val)+'" '+(extra||"")+'></div>'};
+var select=function(id,label,opts){return '<div><label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(function(o){return '<option value="'+(o.v!==undefined?o.v:o)+'">'+(o.t||o)+'</option>'}).join("")+'</select></div>'};
+function flash(msg,type){$("#flash").innerHTML='<div class="flash '+(type||"success")+'">'+msg+'</div>';setTimeout(function(){$("#flash").innerHTML=""},4000)}
+var moveRows=function(n){return D.moves.slice(0,n).map(function(m){return[m.d,esc(pname(m.product)),(m.chg>0?"+":"")+m.chg,esc(m.why)]})};
+
+var V={};
+V.dashboard=function(){
+  var val=D.products.reduce(function(s,p){return s+p.stock*p.cost},0),
+      sa=D.sales.reduce(function(s,x){return s+x.qty*x.unit},0),pu=D.purchases.reduce(function(s,x){return s+x.qty*x.unit},0),
+      h=new Date().getHours(),gr=h<12?"Good morning":h<17?"Good afternoon":"Good evening",mx=Math.max.apply(null,D.products.map(function(p){return Math.max(p.stock,p.reorder_level)}));
+  var G=["#1d4ed8,#3b82f6","#0891b2,#22d3ee","#dc2626,#f97316","#059669,#34d399","#7c3aed,#a78bfa","#d97706,#fbbf24"];
+  return '<div class="hero"><h1>'+gr+', '+esc(uname())+'</h1><p>Here is what is happening with your stock today.</p><span class="pill'+(low().length?' warn':'')+'">'+(low().length?low().length+' item(s) need reordering':'All stock levels healthy')+'</span></div><div class="stats">'+
+   [[D.products.length,"Products","",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>'],[D.suppliers.length,"Suppliers","",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="10"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>'],[low().length,"Low-stock items","lowtxt",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>'],[money(val),"Stock value (at cost)","",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>'],[money(sa),"Sales this month","",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18M17 6h6v6"/></svg>'],[money(pu),"Purchases this month","",'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>']]
+   .map(function(k,i){return '<div class="stat" style="--g:linear-gradient(180deg,'+G[i]+')"><div class="ic" style="--g:linear-gradient(135deg,'+G[i]+')">'+k[3]+'</div><div class="num '+k[2]+'">'+k[0]+'</div><div class="lbl">'+k[1]+'</div></div>'}).join("")+'</div>'+
+   '<div class="card bars"><h2>Stock levels</h2>'+D.products.map(function(p){var lo=p.stock<=p.reorder_level;return '<div class="row"><span>'+esc(p.name)+'</span><div class="track"><div class="fill'+(lo?' low':'')+'" style="width:'+Math.round(p.stock/mx*100)+'%"></div></div><b class="'+(lo?'lowtxt':'')+'">'+p.stock+'</b></div>'}).join("")+'</div>'+
+   '<div class="card"><h2>Low-stock alerts</h2>'+table(["Product","In stock","Reorder level"],low().map(function(p){return[esc(p.name),'<span class="lowtxt">'+p.stock+'</span>',p.reorder_level]}),"All products are above their reorder level.")+'</div>'+
+   '<div class="card"><h2>Recent stock movements</h2>'+table(["Date","Product","Change","Reason"],moveRows(8))+'</div>';
+};
+
+var editing=null;
+function crud(key,title,cols,extra){
+  return function(){
+    var ed=editing&&editing.k===key?byId(key,editing.id):null;
+    var rows=D[key].map(function(r){
+      var cells=cols.map(function(c){return esc(r[c[0]])});
+      if(extra)cells.push('<span class="'+(r.stock<=r.reorder_level?"lowtxt":"")+'">'+r.stock+'</span>');
+      cells.push('<button class="btn link" data-edit="'+key+':'+r.id+'">Edit</button>'+(role==="admin"?'<button class="btn small" data-del="'+key+':'+r.id+'">Delete</button>':""));
+      return cells});
+    return '<h1>'+title+'</h1><div class="card"><h2>'+(ed?"Edit record":"Add new")+'</h2><form class="grid" data-add="'+key+'">'+
+      cols.map(function(c){return field("f_"+c[0],c[1],c[2],ed?ed[c[0]]:"",c[3]||"")}).join("")+
+      '<div class="actions"><button class="btn" type="submit">Save</button>'+(ed?' <button class="btn outline" type="button" data-cancel="1">Cancel</button>':"")+'</div></form></div>'+
+      '<div class="card">'+table(cols.map(function(c){return c[1]}).concat(extra?["In stock"]:[]).concat([""]),rows)+'</div>';
+  }
+}
+V.products=crud("products","Products",[["sku","SKU","text","required"],["name","Name","text","required"],["category","Category","text"],["cost","Cost","number",'step="0.01" min="0" required'],["price","Price","number",'step="0.01" min="0" required'],["reorder_level","Reorder level","number",'min="0" required']],true);
+V.suppliers=crud("suppliers","Suppliers",[["name","Name","text","required"],["contact_person","Contact person","text"],["phone","Phone","text"],["email","Email","email"],["address","Address","text"]]);
+
+V.stock=function(){
+  return '<h1>Stock management</h1><div class="card"><h2>Adjust stock</h2><form class="grid" id="adjust">'+
+   select("a_p","Product",D.products.map(function(p){return{v:p.id,t:esc(p.name)+" ("+p.stock+")"}}))+field("a_c","Change (+ add / - remove)","number","","required")+field("a_r","Reason","text","","placeholder=\"Damaged, recount...\"")+
+   '<div class="actions"><button class="btn" type="submit">Update stock</button></div></form></div>'+
+   '<div class="card"><h2>Current stock</h2>'+table(["SKU","Product","In stock","Reorder level","Status"],D.products.map(function(p){return[p.sku,esc(p.name),p.stock,p.reorder_level,badge(p.stock<=p.reorder_level?"Reorder":"OK")]}))+'</div>'+
+   '<div class="card"><h2>Recent movements</h2>'+table(["Date","Product","Change","Reason"],moveRows(15))+'</div>';
+};
+
+function trade(kind){return function(){
+  var buy=kind==="purchases";
+  return '<h1>'+(buy?"Purchase":"Sales")+' management</h1><div class="card"><h2>New '+(buy?"purchase":"sale")+'</h2><form class="grid" id="trade">'+
+   (buy?select("t_party","Supplier",D.suppliers.map(function(x){return{v:esc(x.name),t:esc(x.name)}})):field("t_party","Customer name","text","","required"))+
+   select("t_prod","Product",D.products.map(function(p){return{v:p.id,t:esc(p.name)+" (stock "+p.stock+", "+(buy?p.cost:p.price)+")"}}))+
+   field("t_qty","Quantity","number","",'min="1" required')+field("t_unit",(buy?"Unit cost":"Unit price")+" (optional)","number","",'step="0.01" min="0" placeholder="Defaults to product '+(buy?"cost":"price")+'"')+
+   '<div class="actions"><button class="btn" type="submit">Record '+(buy?"purchase":"sale")+'</button></div></form></div>'+
+   '<div class="card"><h2>Recent '+kind+'</h2>'+table(["Date",buy?"Supplier":"Customer","Product","Qty",buy?"Unit cost":"Unit price","Total"],
+    D[kind].slice().reverse().map(function(r){return[r.d,esc(r.party),esc(pname(r.product)),r.qty,money(r.unit),money(r.qty*r.unit)]}))+'</div>';
+}}
+V.purchases=trade("purchases");V.sales=trade("sales");
+
+var REP={
+ sales:["Sales report",["Date","Customer","Product","Qty","Price","Total"],function(){return D.sales.map(function(r){return[r.d,esc(r.party),esc(pname(r.product)),r.qty,money(r.unit),money(r.qty*r.unit)]})}],
+ purchases:["Purchase report",["Date","Supplier","Product","Qty","Cost","Total"],function(){return D.purchases.map(function(r){return[r.d,esc(r.party),esc(pname(r.product)),r.qty,money(r.unit),money(r.qty*r.unit)]})}],
+ stock:["Stock valuation report",["SKU","Product","In stock","Reorder level","Stock value","Status"],function(){return D.products.map(function(p){return[p.sku,esc(p.name),p.stock,p.reorder_level,money(p.stock*p.cost),badge(p.stock<=p.reorder_level?"Reorder":"OK")]})}],
+ lowstock:["Low-stock (reorder) report",["SKU","Product","In stock","Reorder level","Suggested order"],function(){return low().map(function(p){return[p.sku,esc(p.name),p.stock,p.reorder_level,p.reorder_level*2-p.stock]})}],
+ movements:["Stock movement report",["Date","Product","Change","Reason","User"],function(){return D.moves.map(function(m){return[m.d,esc(pname(m.product)),(m.chg>0?"+":"")+m.chg,esc(m.why),esc(m.user)]})}]
+};
+V.reports=function(){
+  var r=REP[repName];
+  return '<h1>Reports</h1><div class="stats">'+Object.keys(REP).map(function(k){return '<div class="stat"><h2>'+REP[k][0]+'</h2><button class="btn'+(k===repName?"":" outline")+'" data-rep="'+k+'">View</button></div>'}).join("")+'</div>'+
+   '<div class="card"><div class="toolbar"><h2>'+r[0]+'</h2><span class="note">The Flask app adds CSV download and Print here.</span></div>'+table(r[1],r[2](),"No data for this report.")+'</div>';
+};
+V.users=function(){
+  if(role!=="admin")return '<h1>Users</h1><div class="flash error">403: admins only.</div>';
+  return '<h1>User management</h1><div class="card"><h2>Add user</h2><form class="grid" id="uform">'+field("n_name","Username","text","","required")+field("n_pw","Password","password","",'minlength="6" required')+select("n_role","Role",["staff","admin"])+
+   '<div class="actions"><button class="btn" type="submit">Create user</button></div></form></div><div class="card">'+table(["Username","Role","Created"],D.users.map(function(u){return[esc(u.name),u.role,u.created]}))+'</div>';
+};
+
+function render(){
+  document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("active",a.dataset.v===cur)});
+  $("#usersLink").style.display=role==="admin"?"":"none";
+  $("#view").innerHTML=V[cur]();
+}
+function go(v){cur=v;editing=null;render()}
+
+$("#loginForm").onsubmit=function(e){e.preventDefault();role=$("#role").value;$("#who").textContent=$("#u").value+" ("+role+")";
+  $("#login").style.display="none";$("#app").classList.remove("hidden");go("dashboard")};
+$("#logout").onclick=function(){$("#app").classList.add("hidden");$("#login").style.display=""};
+$("#nav").onclick=function(e){if(e.target.dataset.v)go(e.target.dataset.v)};
+
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.rep){repName=t.dataset.rep;render()}
+  if(t.dataset.cancel){editing=null;render()}
+  if(t.dataset.edit){var p=t.dataset.edit.split(":");editing={k:p[0],id:+p[1]};render();window.scrollTo(0,0)}
+  if(t.dataset.del){var q=t.dataset.del.split(":"),k=q[0],id=+q[1];
+    if(k==="products"&&(D.sales.concat(D.purchases).some(function(x){return x.product===id}))){flash("Cannot delete: this record is used in purchases, sales or stock history.","error");return}
+    if(k==="suppliers"&&D.purchases.some(function(x){return x.party===byId("suppliers",id).name})){flash("Cannot delete: this record is used in purchases, sales or stock history.","error");return}
+    D[k]=D[k].filter(function(x){return x.id!==id});flash("Deleted.");render()}
+});
+
+document.addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target,g=function(id){return document.getElementById(id).value};
+  if(f.dataset.add){var key=f.dataset.add,o={};
+    Array.prototype.forEach.call(f.querySelectorAll("input"),function(i){o[i.id.slice(2)]=i.type==="number"?+i.value:i.value});
+    if(editing){Object.assign(byId(key,editing.id),o);editing=null}else{o.id=++nid;if(key==="products")o.stock=0;D[key].push(o)}
+    flash("Saved.");render()}
+  else if(f.id==="adjust"){var p=byId("products",g("a_p")),c=+g("a_c");
+    if(p.stock+c<0){flash("Stock cannot go below zero.","error");return}
+    move(p.id,c,g("a_r")||"Manual adjustment");flash("Stock updated.");render()}
+  else if(f.id==="trade"){var buy=cur==="purchases",pr=byId("products",g("t_prod")),q=+g("t_qty");
+    if(q<=0){flash("Quantity must be positive.","error");return}
+    if(!buy&&pr.stock<q){flash("Only "+pr.stock+" in stock.","error");return}
+    var u=g("t_unit")?+g("t_unit"):(buy?pr.cost:pr.price);
+    D[cur].push({d:now(),party:g("t_party"),product:pr.id,qty:q,unit:u});move(pr.id,buy?q:-q,buy?"Purchase":"Sale");
+    flash(buy?"Purchase recorded, stock increased.":"Sale recorded, stock reduced.");render()}
+  else if(f.id==="uform"){D.users.push({name:g("n_name"),role:g("n_role"),created:now().slice(0,10)});flash("User created.");render()}
+});
+</script>
+</body>
+</html>
